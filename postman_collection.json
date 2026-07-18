@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "Fiallos Documentos API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Listar documentos",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4000/api/documentos"
+      }
+    },
+    {
+      "name": "Listar documentos por estado",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4000/api/documentos?estado=REVISADO"
+      }
+    },
+    {
+      "name": "Consultar documento por codigo",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:4000/api/documentos/1"
+      }
+    },
+    {
+      "name": "Revisar documento",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://127.0.0.1:4000/api/documentos/revisar",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cod_documento\": 1,\n  \"ruta_archivo\": \"C:/ruta/al/archivo.pdf\",\n  \"nom_documento\": \"Contrato de prueba\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Actualizar resultado manualmente",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "http://127.0.0.1:4000/api/documentos/1/resultado",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipo_documento\": \"contrato\",\n  \"resumen\": \"resumen de prueba\",\n  \"datos_relevantes\": [\"dato 1\"],\n  \"observaciones\": [\"observacion 1\"],\n  \"inconsistencias\": [],\n  \"recomendaciones\": [\"recomendacion 1\"],\n  \"estado_revision\": \"REVISADO\"\n}"
+        }
+      }
+    }
+  ]
+}

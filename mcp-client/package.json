@@ -1,0 +1,9 @@
+{
+  "name": "fiallos-mcp-client",
+  "version": "1.0.0",
+  "description": "Cliente MCP que se conecta al servidor de revision de documentos",
+  "main": "client.js",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4"
+  }
+}
